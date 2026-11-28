@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
   },
   /* the builder trades live under /industries, but there is no index page
      for them: custom-builders is the hub, so the bare address goes there */
+  /* client proposals are unlisted: keep the pages and their PDFs out of
+     search, since a PDF cannot carry a robots meta tag of its own */
+  async headers() {
+    return [
+      {
+        source: "/proposals/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

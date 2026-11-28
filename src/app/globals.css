@@ -529,3 +529,315 @@ select:focus-visible {
     padding-top: calc(0.8em + 0.35em);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Proposal documents (/proposals/*). Unlisted client pages that read like a
+   document: one column of prose in the legal-prose treatment, with tables,
+   a sitemap tree and a timeline drawn in the same hairlines and surfaces.
+   Figures step out to a wider measure; everything else holds the column.
+--------------------------------------------------------------------------- */
+.proposal-prose {
+  font-size: max(16px, var(--fs-body));
+  line-height: 1.6;
+  color: var(--fg-70);
+}
+
+.proposal-prose > * {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.proposal-prose > * + * {
+  margin-top: 1em;
+}
+
+.proposal-prose > .proposal-wide {
+  max-width: 64rem;
+  margin-block: 2.6em;
+}
+
+.proposal-prose > h2 + * {
+  margin-top: clamp(20px, 2vw, 36px);
+}
+
+.proposal-prose > h3 {
+  margin-top: 2.8em;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.proposal-prose > h3 + * {
+  margin-top: 0.9em;
+}
+
+.proposal-prose strong {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.proposal-prose a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+
+.proposal-prose a:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+.proposal-prose > ul > li,
+.proposal-prose > ol > li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+.proposal-prose > ul > li + li,
+.proposal-prose > ol > li + li {
+  margin-top: 0.5em;
+}
+
+.proposal-prose > ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.66em;
+  width: 0.32em;
+  height: 0.32em;
+  background: var(--color-accent);
+}
+
+.proposal-prose > ol {
+  counter-reset: proposal-q;
+}
+
+.proposal-prose > ol > li {
+  counter-increment: proposal-q;
+}
+
+.proposal-prose > ol > li::before {
+  content: counter(proposal-q) ".";
+  position: absolute;
+  left: 0;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* tables: hairline rows, no boxes. A wide one scrolls inside its own
+   container on a phone instead of pushing the page sideways. */
+.proposal-table {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.proposal-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: max(14px, var(--fs-small));
+  line-height: 1.45;
+}
+
+.proposal-table th,
+.proposal-table td {
+  padding: 0.8em 1.2em 0.8em 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.proposal-table th:last-child,
+.proposal-table td:last-child {
+  padding-right: 0;
+}
+
+.proposal-table thead th {
+  border-bottom-color: var(--fg-28);
+  font-weight: 500;
+  color: var(--fg-70);
+}
+
+.proposal-table tbody th {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.proposal-table tbody td {
+  color: var(--fg-70);
+}
+
+.proposal-table.is-figures td {
+  white-space: nowrap;
+}
+
+.proposal-table .is-total th,
+.proposal-table .is-total td {
+  border-bottom: 0;
+  border-top: 1px solid var(--fg-28);
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* figure panels (sitemap, timeline) */
+.proposal-figure {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: clamp(18px, 2.4vw, 44px);
+  font-size: max(13px, var(--fs-small));
+  line-height: 1.35;
+}
+
+/* ---- sitemap tree --------------------------------------------------------
+   One nested list, drawn two ways. On a phone it is an indented outline,
+   each level hanging off a spine down its left edge. From 64rem it turns on
+   its side into the left-to-right tree: every branch is a flex column,
+   centred on its parent, joined by a stub, a spine and a tick per child. */
+.sm-tree {
+  --g: 1.1rem;
+  --line: var(--fg-28);
+  /* centre of a node's first line: its top padding plus half a line */
+  --tick: calc(0.62em + 0.675em);
+}
+
+.sm-node {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.62em 0.95em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.sm-node.is-template {
+  border-color: var(--color-accent);
+  background: var(--surface-hi);
+}
+
+.sm-sub {
+  display: block;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: var(--fg-70);
+}
+
+.sm-pages {
+  margin-top: 0.6em;
+  border-top: 1px solid var(--rule);
+  font-weight: 400;
+  color: var(--fg-70);
+}
+
+.sm-pages li {
+  padding-block: 0.38em;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sm-pages li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sm-branch {
+  padding-left: calc(var(--g) * 0.7);
+}
+
+.sm-branch > li {
+  position: relative;
+  padding-top: 0.55rem;
+  padding-left: var(--g);
+}
+
+.sm-branch > li::before,
+.sm-branch > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.sm-branch > li::before {
+  top: calc(0.55rem + var(--tick));
+  width: calc(var(--g) - 0.2rem);
+  border-top: 1px solid var(--line);
+}
+
+.sm-branch > li::after {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+
+.sm-branch > li:last-child::after {
+  bottom: auto;
+  height: calc(0.55rem + var(--tick));
+}
+
+@media (min-width: 64rem) {
+  .sm-tree > li,
+  .sm-branch > li {
+    display: flex;
+    align-items: center;
+  }
+
+  .sm-node {
+    flex: none;
+    width: var(--w);
+    text-align: center;
+  }
+
+  .sm-d1 { --w: 7.5rem; }
+  .sm-d2 { --w: 10rem; }
+  .sm-d3 { --w: 13.5rem; }
+  .sm-d4 { --w: 10.5rem; }
+
+  .sm-branch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-left: var(--g);
+  }
+
+  /* stub from the parent node to this branch's spine */
+  .sm-branch::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: var(--g);
+    border-top: 1px solid var(--line);
+  }
+
+  .sm-branch > li {
+    padding: 0.4rem 0 0.4rem var(--g);
+  }
+
+  .sm-branch > li::before {
+    top: 50%;
+    width: var(--g);
+  }
+
+  .sm-branch > li::after {
+    top: 0;
+    bottom: 0;
+    height: auto;
+  }
+
+  .sm-branch > li:first-child::after {
+    top: 50%;
+  }
+
+  .sm-branch > li:last-child::after {
+    bottom: 50%;
+  }
+
+  .sm-branch > li:only-child::after {
+    display: none;
+  }
+}
