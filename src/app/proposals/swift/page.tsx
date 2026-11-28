@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { PiArrowDown } from "react-icons/pi";
@@ -234,7 +234,8 @@ function Table({
 }) {
   return (
     <div className={`proposal-table${figures ? " is-figures" : ""}`}>
-      <table style={minWidth ? { minWidth } : undefined}>
+      {/* the minimum width applies from 640px; below that the rows stack */}
+      <table style={minWidth ? ({ "--min": minWidth } as CSSProperties) : undefined}>
         <thead>
           <tr>
             {head.map((h, i) => (
@@ -249,7 +250,9 @@ function Table({
             <tr key={r[0]}>
               <th scope="row">{r[0]}</th>
               {r.slice(1).map((c, i) => (
-                <td key={i}>{c}</td>
+                <td key={i} data-label={head[i + 1]}>
+                  {c}
+                </td>
               ))}
             </tr>
           ))}
@@ -257,7 +260,9 @@ function Table({
             <tr className="is-total">
               <th scope="row">{total[0]}</th>
               {total.slice(1).map((c, i) => (
-                <td key={i}>{c}</td>
+                <td key={i} data-label={head[i + 1]}>
+                  {c}
+                </td>
               ))}
             </tr>
           )}
@@ -394,9 +399,6 @@ function Sitemap() {
           </li>
         </ul>
       </div>
-      <figcaption className="mt-[0.9em] text-[length:max(13px,var(--fs-small))] text-[var(--fg-45)]">
-        proposed sitemap · 22 pages in 6 menu sections, with 3 templates
-      </figcaption>
     </figure>
   );
 }
@@ -468,9 +470,6 @@ function Timeline() {
           )}
         </div>
       </div>
-      <figcaption className="mt-[0.9em] text-[length:max(13px,var(--fs-small))] text-[var(--fg-45)]">
-        timeline · 4 phases over 6 weeks
-      </figcaption>
     </figure>
   );
 }

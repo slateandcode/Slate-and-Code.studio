@@ -633,6 +633,22 @@ select:focus-visible {
 .proposal-table {
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  /* if a table ever does scroll, a dark hairline bar, not the default white */
+  scrollbar-width: thin;
+  scrollbar-color: var(--fg-28) transparent;
+}
+
+.proposal-table::-webkit-scrollbar {
+  height: 6px;
+}
+
+.proposal-table::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.proposal-table::-webkit-scrollbar-thumb {
+  background: var(--fg-28);
+  border-radius: 3px;
 }
 
 .proposal-table table {
@@ -680,6 +696,94 @@ select:focus-visible {
   border-top: 1px solid var(--fg-28);
   font-weight: 500;
   color: var(--fg);
+}
+
+@media (min-width: 40rem) {
+  .proposal-table table {
+    min-width: var(--min, 0);
+  }
+}
+
+/* under 640px each row becomes a stacked block: the row heading as a bold
+   line, then every other column as "Label: value" from its data-label */
+@media (max-width: 39.99rem) {
+  .proposal-table table,
+  .proposal-table tbody,
+  .proposal-table tr,
+  .proposal-table th,
+  .proposal-table td {
+    display: block;
+  }
+
+  .proposal-table thead {
+    display: none;
+  }
+
+  .proposal-table table {
+    border-top: 1px solid var(--fg-28);
+  }
+
+  .proposal-table tr {
+    padding-block: 0.9em;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .proposal-table th,
+  .proposal-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .proposal-table tbody td {
+    margin-top: 0.3em;
+  }
+
+  .proposal-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  /* the estimate: item, then quantity and price on one line */
+  .proposal-table.is-figures tbody td {
+    display: inline;
+  }
+
+  .proposal-table.is-figures tbody th {
+    margin-bottom: 0.3em;
+  }
+
+  .proposal-table.is-figures td + td::before {
+    content: "  ·  " attr(data-label) ": ";
+    white-space: pre;
+  }
+
+  .proposal-table.proposal-table tbody td:empty {
+    display: none;
+  }
+
+  /* the total: label and amount on one bold line, the amount at the end */
+  .proposal-table .is-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid var(--fg-28);
+    border-bottom: 0;
+    font-size: 1.15em;
+  }
+
+  .proposal-table .is-total th,
+  .proposal-table .is-total td {
+    border-top: 0;
+    margin: 0;
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  .proposal-table .is-total td::before,
+  .proposal-table.is-figures .is-total td + td::before {
+    content: none;
+  }
 }
 
 /* figure panels (sitemap, timeline) */
