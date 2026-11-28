@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { PiArrowDown } from "react-icons/pi";
 import { MaskReveal } from "@/components/reveal";
 import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 
@@ -170,10 +171,32 @@ const STAGES = [
 ];
 
 const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
+const PDF_NAME = "Swift Unlimited Website Rebuild Proposal.pdf";
 
 /* ---------------------------------------------------------------------------
    Parts
 --------------------------------------------------------------------------- */
+
+/* the site's pill call to action (PillButton in PillCTA.tsx), drawn a size
+   up and as a plain download link. The arrow points down and drops a
+   little on hover, rather than tipping up towards a new page. */
+function DownloadButton() {
+  return (
+    <a
+      href={PDF}
+      download={PDF_NAME}
+      className="group inline-flex items-center gap-[clamp(16px,1.3vw,26px)] rounded-full bg-[var(--fg)] py-[clamp(6px,0.5vw,10px)] pl-[clamp(26px,2.2vw,44px)] pr-[clamp(6px,0.5vw,10px)] text-[length:clamp(18px,1.6vw,30px)] font-medium tracking-[-0.01em] text-[var(--bg)] transition-colors duration-500 hover:bg-accent hover:text-white"
+    >
+      Download PDF
+      <span
+        aria-hidden
+        className="grid size-[clamp(46px,3.6vw,68px)] place-items-center rounded-full bg-accent text-white transition-[background-color,color,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[3px] group-hover:bg-white group-hover:text-accent"
+      >
+        <PiArrowDown className="size-[45%]" />
+      </span>
+    </a>
+  );
+}
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -471,6 +494,9 @@ export default function SwiftProposalPage() {
           <p className="mt-[clamp(18px,1.8vw,32px)] text-[length:max(14px,var(--fs-small))] text-[var(--fg-70)]">
             Nov 28, 2026 · Fahad
           </p>
+          <div className="mt-[clamp(28px,2.8vw,52px)]">
+            <DownloadButton />
+          </div>
         </header>
 
         <Section id="overview" title="Overview">
@@ -722,7 +748,7 @@ export default function SwiftProposalPage() {
           <p className="!mt-[clamp(40px,4vw,72px)]">
             <a
               href={PDF}
-              download="Swift Unlimited Website Rebuild Proposal.pdf"
+              download={PDF_NAME}
               className="text-[length:max(14px,var(--fs-small))] !text-[var(--fg-70)] hover:!text-[var(--color-accent)]"
             >
               Download PDF
